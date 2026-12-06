@@ -6854,6 +6854,8 @@ ev_view_document_changed_cb (EvDocumentModel *model,
 		if (view->document) {
 			g_object_unref (view->document);
                 }
+		view->start_page = -1;
+		view->end_page = -1;
 
 		view->document = document ? g_object_ref (document) : NULL;
 		view->find_result = 0;
