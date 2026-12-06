@@ -6847,6 +6847,8 @@ ev_view_document_changed_cb (EvDocumentModel *model,
 		gint current_page;
 
 		ev_view_remove_all (view);
+		if (view->selection_info.selections != NULL)
+			clear_selection (view);
 		clear_caches (view);
 
 		if (view->document) {
