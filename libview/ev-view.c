@@ -4330,7 +4330,7 @@ _ev_view_get_caret_cursor_offset_at_doc_point (EvView *view,
 		rect = areas + i;
 
 		first_line_offset = -1;
-		while (doc_y >= rect->y1 && doc_y <= rect->y2) {
+		while (i < n_areas && doc_y >= rect->y1 && doc_y <= rect->y2) {
 			if (first_line_offset == -1) {
 				if (doc_x <= rect->x1) {
 					/* Location is before the start of the line */
@@ -6847,11 +6847,15 @@ ev_view_document_changed_cb (EvDocumentModel *model,
 		gint current_page;
 
 		ev_view_remove_all (view);
+		if (view->selection_info.selections != NULL)
+			clear_selection (view);
 		clear_caches (view);
 
 		if (view->document) {
 			g_object_unref (view->document);
                 }
+		view->start_page = -1;
+		view->end_page = -1;
 
 		view->document = document ? g_object_ref (document) : NULL;
 		view->find_result = 0;

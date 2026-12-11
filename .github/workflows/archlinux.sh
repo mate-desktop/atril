@@ -30,7 +30,7 @@ requires+=(
 	mate-desktop
 	poppler-glib
 	texlive-bin
-	webkit2gtk
+	webkit2gtk-4.1
 	which
 	yelp-tools
 )
