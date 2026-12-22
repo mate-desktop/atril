@@ -152,6 +152,19 @@ atrild_LDADD=				\
 	$(EV_DAEMON_LIBS)
 endif
 
+check_PROGRAMS = test_ev_spawn
+
+# FIXME: ideally we should not re-build ev-utils.c, and have this in a shell
+# static/intermediate library that both tests and Atril link to (similar to
+# what Meson does)
+test_ev_spawn_SOURCES = \
+	ev-utils.c \
+	test-ev-spawn.c
+test_ev_spawn_LDFLAGS = $(atril_LDFLAGS)
+test_ev_spawn_LDADD = $(atril_LDADD)
+
+TESTS = $(check_PROGRAMS)
+
 EXTRA_DIST = \
 	atril.about \
 	atril.css \
@@ -159,8 +172,7 @@ EXTRA_DIST = \
 	atril-toolbar.xml \
 	atril.gresource.xml \
 	ev-gdbus.xml \
-	ev-daemon-gdbus.xml \
-	test-ev-spawn.c
+	ev-daemon-gdbus.xml
 
 
 ev-gdbus-generated.c ev-gdbus-generated.h: ev-gdbus.xml Makefile
