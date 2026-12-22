@@ -29,6 +29,8 @@ G_BEGIN_DECLS
 void           		file_chooser_dialog_add_writable_pixbuf_formats (GtkFileChooser *chooser);
 GdkPixbufFormat* 	get_gdk_pixbuf_format_by_extension (gchar *uri);
 gchar*                  ev_spawn_quote_argument (const gchar *arg);
+gchar*                  ev_send_to_command_line (const gchar *program,
+                                                 const gchar *uri);
 
 G_END_DECLS
 

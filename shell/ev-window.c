@@ -3344,13 +3344,10 @@ ev_window_cmd_send_to (GtkAction *action,
 	GAppInfo   *app_info;
 	gchar      *command;
 	const char *uri;
-	char       *quoted_uri;
 	GError     *error = NULL;
 
 	uri = ev_window->priv->local_uri ? ev_window->priv->local_uri : ev_window->priv->uri;
-	quoted_uri = ev_spawn_quote_argument (uri);
-	command = g_strdup_printf ("%s %s", caja_sendto, quoted_uri);
-	g_free (quoted_uri);
+	command = ev_send_to_command_line (caja_sendto, uri);
 	app_info = g_app_info_create_from_commandline (command, NULL, 0, &error);
 	if (app_info) {
 		GdkAppLaunchContext *context;

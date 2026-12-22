@@ -159,7 +159,8 @@ EXTRA_DIST = \
 	atril-toolbar.xml \
 	atril.gresource.xml \
 	ev-gdbus.xml \
-	ev-daemon-gdbus.xml
+	ev-daemon-gdbus.xml \
+	test-ev-spawn.c
 
 
 ev-gdbus-generated.c ev-gdbus-generated.h: ev-gdbus.xml Makefile

@@ -166,3 +166,13 @@ atril = executable(
     c_args: c_args,
     install: true,
 )
+
+test_ev_spawn = executable(
+    'test-ev-spawn',
+    'test-ev-spawn.c',
+    dependencies: [libshell_dep] + atril_deps,
+    include_directories: include_dirs,
+    c_args: c_args,
+)
+
+test('test-ev-spawn', test_ev_spawn)

@@ -128,3 +128,17 @@ ev_spawn_quote_argument (const gchar *arg)
 
 	return escaped;
 }
+
+gchar *
+ev_send_to_command_line (const gchar *program,
+			 const gchar *uri)
+{
+	gchar *quoted;
+	gchar *cmd;
+
+	quoted = ev_spawn_quote_argument (uri);
+	cmd = g_strdup_printf ("%s %s", program, quoted);
+	g_free (quoted);
+
+	return cmd;
+}
