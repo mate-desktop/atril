@@ -1,5 +1,5 @@
 project('atril', 'c', 'cpp', 
-  version: '1.28.8',
+  version: '1.28.9',
   meson_version: '>=0.56.0',
   default_options: [
     'warning_level=1',
