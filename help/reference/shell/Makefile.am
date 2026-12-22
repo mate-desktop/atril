@@ -109,6 +109,7 @@ GTKDOC_CFLAGS = \
 
 FILTER_OUT = \
 	$(top_builddir)/shell/main.o			\
+	$(top_builddir)/shell/test-ev-spawn.o		\
 	$(top_builddir)/shell/atrild-ev-daemon.o \
 	$(top_builddir)/shell/atrild-ev-daemon-gdbus-generated.o
 
