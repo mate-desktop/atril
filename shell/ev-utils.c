@@ -107,3 +107,24 @@ get_gdk_pixbuf_format_by_extension (gchar *uri)
 	g_slist_free (pixbuf_formats);
 	return NULL;
 }
+
+/*
+ * g_app_info_create_from_commandline() expands desktop entry field codes
+ * (%f, %u, ...) before splitting the arguments, even inside quotes, so "%"
+ * must be escaped for the value to reach the new instance unchanged.
+ */
+gchar *
+ev_spawn_quote_argument (const gchar *arg)
+{
+	gchar  *quoted;
+	gchar **parts;
+	gchar  *escaped;
+
+	quoted = g_shell_quote (arg);
+	parts = g_strsplit (quoted, "%", -1);
+	escaped = g_strjoinv ("%%", parts);
+	g_strfreev (parts);
+	g_free (quoted);
+
+	return escaped;
+}
