@@ -2040,6 +2040,8 @@ pdf_document_text_get_text_attrs (EvDocumentText *document_text,
 {
 	GList         *backend_attrs_list,  *l;
 	PangoAttrList *attrs_list;
+	char          *text;
+	glong          n_chars;
 
 	g_return_val_if_fail (POPPLER_IS_PAGE (page->backend_page), NULL);
 
@@ -2047,41 +2049,56 @@ pdf_document_text_get_text_attrs (EvDocumentText *document_text,
 	if (!backend_attrs_list)
 		return NULL;
 
+	text = poppler_page_get_text (POPPLER_PAGE (page->backend_page));
+	if (!text) {
+		poppler_page_free_text_attributes (backend_attrs_list);
+		return NULL;
+	}
+	n_chars = g_utf8_strlen (text, -1);
+
 	attrs_list = pango_attr_list_new ();
         for (l = backend_attrs_list; l; l = g_list_next (l)) {
                 PopplerTextAttributes *backend_attrs = (PopplerTextAttributes *)l->data;
 		PangoAttribute        *attr;
+		guint                  start_index, end_index;
+
+		/* Poppler gives the first and last character of the run,
+		 * PangoAttrList wants a half-open range of bytes.
+		 */
+		start_index = g_utf8_offset_to_pointer (text, MIN (backend_attrs->start_index, n_chars)) - text;
+		end_index = g_utf8_offset_to_pointer (text, MIN (backend_attrs->end_index + 1, n_chars)) - text;
 
 		if (backend_attrs->is_underlined) {
 			attr = pango_attr_underline_new (PANGO_UNDERLINE_SINGLE);
-			attr->start_index = backend_attrs->start_index;
-			attr->end_index = backend_attrs->end_index;
+			attr->start_index = start_index;
+			attr->end_index = end_index;
 			pango_attr_list_insert (attrs_list, attr);
 		}
 
 		attr = pango_attr_foreground_new (backend_attrs->color.red,
 		                                  backend_attrs->color.green,
 		                                  backend_attrs->color.blue);
-		attr->start_index = backend_attrs->start_index;
-		attr->end_index = backend_attrs->end_index;
+		attr->start_index = start_index;
+		attr->end_index = end_index;
 		pango_attr_list_insert (attrs_list, attr);
 
 		if (backend_attrs->font_name) {
 			attr = pango_attr_family_new (backend_attrs->font_name);
-			attr->start_index = backend_attrs->start_index;
-			attr->end_index = backend_attrs->end_index;
+			attr->start_index = start_index;
+			attr->end_index = end_index;
 			pango_attr_list_insert (attrs_list, attr);
 		}
 
 		if (backend_attrs->font_size) {
 			attr = pango_attr_size_new (backend_attrs->font_size * PANGO_SCALE);
-			attr->start_index = backend_attrs->start_index;
-			attr->end_index = backend_attrs->end_index;
+			attr->start_index = start_index;
+			attr->end_index = end_index;
 			pango_attr_list_insert (attrs_list, attr);
 		}
 	}
 
 	poppler_page_free_text_attributes (backend_attrs_list);
+	g_free (text);
 
 	return attrs_list;
 }

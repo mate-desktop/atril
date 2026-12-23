@@ -9,7 +9,7 @@ pdf_deps = [
     poppler,
 ]
 
-shared_module(
+pdf_module = shared_module(
     'pdfdocument',
     pdf_sources,
     link_with: [libdocument],
@@ -19,6 +19,19 @@ shared_module(
     install: true,
     install_dir: backendsdir,
 )
+
+test_ev_poppler = executable(
+    'test-ev-poppler',
+    'test-ev-poppler.c',
+    dependencies: [libdocument_dep, cairo, gtk],
+    include_directories: include_dirs,
+    c_args: [
+        '-DATRIL_COMPILATION',
+        '-DPDF_BACKEND_PATH="@0@"'.format(pdf_module.full_path()),
+    ],
+)
+
+test('test-ev-poppler', test_ev_poppler, depends: pdf_module)
 
 i18n.merge_file(
   input: 'pdfdocument.atril-backend.desktop.in',
