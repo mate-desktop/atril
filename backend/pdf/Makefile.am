@@ -36,4 +36,19 @@ else
 	$(AM_V_GEN) cp -f $< $@
 endif
 
+check_PROGRAMS = test_ev_poppler
+
+test_ev_poppler_SOURCES = test-ev-poppler.c
+test_ev_poppler_CPPFLAGS =				\
+	$(AM_CPPFLAGS)					\
+	-DPDF_BACKEND_PATH=\"$(abs_builddir)/.libs/libpdfdocument.so\"
+test_ev_poppler_CFLAGS = $(BACKEND_CFLAGS) $(POPPLER_CFLAGS) $(WARN_CFLAGS)
+test_ev_poppler_LDADD =					\
+	$(top_builddir)/libdocument/libatrildocument.la	\
+	$(BACKEND_LIBS)					\
+	$(POPPLER_LIBS)					\
+	$(CAIRO_PDF_LIBS)
+
+TESTS = $(check_PROGRAMS)
+
 -include $(top_srcdir)/git.mk
