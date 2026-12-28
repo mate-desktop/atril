@@ -333,7 +333,6 @@ ev_web_view_set_model (EvWebView          *webview,
 
 	/* Initialize webview from model */
 	webview->fullscreen = ev_document_model_get_fullscreen (webview->model);
-	webview->document = ev_document_model_get_document(webview->model);
 
 	ev_web_view_document_changed_cb (webview->model, NULL, webview);
 
