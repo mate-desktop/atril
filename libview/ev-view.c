@@ -8406,6 +8406,9 @@ ev_view_disconnect_handlers(EvView *view)
 					     G_CALLBACK (ev_view_continuous_changed_cb),
 					     view);
 	g_signal_handlers_disconnect_by_func(view->model,
+					     G_CALLBACK (ev_view_dual_odd_left_changed_cb),
+					     view);
+	g_signal_handlers_disconnect_by_func(view->model,
 					     G_CALLBACK (ev_view_fullscreen_changed_cb),
 					     view);
 	g_signal_handlers_disconnect_by_func(view->model,
