@@ -6536,8 +6536,8 @@ ev_window_dispose (GObject *object)
  * Ctrl+left or Ctrl+right in the search bar ends up selecting text in the EvView
  * or rotating it.
  * Here we override GtkWindow's handler to do the same things that it
- * does, but in the opposite order and then we chain up to the grand
- * parent handler, skipping gtk_window_key_press_event.
+ * does, but in the opposite order and then we chain up to the parent
+ * class of GtkWindow, skipping gtk_window_key_press_event.
  */
 
 static gboolean
@@ -6548,7 +6548,7 @@ ev_window_key_press_event (GtkWidget   *widget,
 	GtkWindow *window = GTK_WINDOW (widget);
 
 	if (grand_parent_class == NULL)
-                grand_parent_class = g_type_class_peek_parent (ev_window_parent_class);
+                grand_parent_class = g_type_class_peek_parent (g_type_class_peek (GTK_TYPE_WINDOW));
 
         /* Handle focus widget key events */
         if (gtk_window_propagate_key_event (window, event))
