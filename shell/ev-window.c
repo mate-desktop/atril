@@ -1810,7 +1810,6 @@ ev_window_set_document (EvWindow *ev_window, EvDocument *document)
 		{
 			ev_window->priv->webview = ev_web_view_new();
 			ev_web_view_set_model(EV_WEB_VIEW(ev_window->priv->webview),ev_window->priv->model);
-			ev_web_view_reload(EV_WEB_VIEW(ev_window->priv->webview));
 		}
 
 		gtk_container_add (GTK_CONTAINER (ev_window->priv->scrolled_window),
